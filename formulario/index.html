@@ -32,7 +32,7 @@
   </style>
 </head>
 <body>
-  <div class="top-progress" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" id="progress"><span id="progress-fill"></span></div>
+  <div class="top-progress" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" id="progress"><span id="progress-fill"></span></div>
   <div class="logo"><img src="logo-mentoria.png?v=3" width="256" height="256" alt="Mapa do 10K"></div>
   <main class="stage"><form class="questionnaire" id="form" novalidate>
     <section class="step" data-step="0"><div class="heading"><span class="number">1</span><h1 class="question">O que mais te incomoda na sua situação profissional hoje?<span class="required">*</span></h1></div><div class="options">
@@ -42,8 +42,7 @@
       <label class="option"><input type="radio" name="situacao" value="Quero começar, mas não sei por onde"><span>Quero começar, mas não sei por onde</span></label>
     </div><div class="error" role="alert" aria-live="polite"></div><div class="actions"><button type="button" class="ok">OK</button></div></section>
     <section class="step" data-step="1" hidden><div class="heading"><span class="number">2</span><h2 class="question">Se você chegasse a uma renda de até R$ 10 mil por mês no digital, esse valor faria diferença na sua vida?<span class="required">*</span></h2></div><p class="helper">Pense em algo concreto que seria importante para você. Cada trajetória tem seu próprio ritmo e resultado.</p><textarea class="answer" name="mudanca" placeholder="Responda aqui..." required minlength="12" maxlength="600"></textarea><div class="error" role="alert" aria-live="polite"></div><div class="actions"><button type="button" class="ok">OK</button><span class="enter-hint">clique em OK para continuar</span></div></section>
-    <section class="step" data-step="2" hidden><div class="heading"><span class="number">3</span><h2 class="question">Daqui a seis meses, o que faria você pensar: “ainda bem que comecei”?<span class="required">*</span></h2></div><p class="helper">Pode ser uma conquista financeira, uma habilidade ou uma mudança na rotina.</p><textarea class="answer" name="conquista" placeholder="Responda aqui..." required minlength="12" maxlength="600"></textarea><div class="error" role="alert" aria-live="polite"></div><div class="actions"><button type="button" class="ok">OK</button><span class="enter-hint">clique em OK para continuar</span></div></section>
-    <section class="step" data-step="3" hidden><div class="heading"><span class="number">4</span><h2 class="question">O que tem te impedido de começar ou avançar até agora?<span class="required">*</span></h2></div><div class="options">
+    <section class="step" data-step="2" hidden><div class="heading"><span class="number">3</span><h2 class="question">O que tem te impedido de começar ou avançar até agora?<span class="required">*</span></h2></div><div class="options">
       <label class="option"><input type="radio" name="obstaculo" value="Não sei qual caminho seguir" required><span>Não sei qual caminho seguir</span></label>
       <label class="option"><input type="radio" name="obstaculo" value="Falta de tempo ou organização"><span>Falta de tempo ou organização</span></label>
       <label class="option"><input type="radio" name="obstaculo" value="Medo de investir e não ter resultado"><span>Medo de investir e não ter resultado</span></label>
@@ -65,10 +64,7 @@ ${v('situacao')}
 2️⃣ Se eu chegasse a R$ 10 mil/mês, esse valor faria diferença na minha vida?
 ${v('mudanca')}
 
-3️⃣ Daqui a 6 meses eu vou pensar "ainda bem que comecei" se:
-${v('conquista')}
-
-4️⃣ O que tem me impedido até agora:
+3️⃣ O que tem me impedido até agora:
 ${v('obstaculo')}`;}
       const copyBtn=document.getElementById('copy-btn'),copyBox=document.getElementById('copy-text'),copyStatus=document.getElementById('copy-status');
       copyBtn.addEventListener('click',async()=>{const text=copyBox.value;let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch(e){try{copyBox.focus();copyBox.select();ok=document.execCommand('copy');}catch(_){}}if(ok){copyBtn.textContent='Copiado ✓';copyBtn.classList.add('copied');copyStatus.textContent='Pronto! Agora abra o grupo da mentoria e cole a mensagem.';}else{copyBox.focus();copyBox.select();copyStatus.textContent='Não deu para copiar automaticamente. Segure o texto acima, copie e cole no grupo.';}});
