@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2519">
+  <title>Formulário | Eduardo Tonon</title>
+  <meta name="description" content="Conte sobre seus objetivos no digital antes da nossa conversa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Montserrat:ital,wght@0,400;0,600;1,800;1,900&display=swap" rel="stylesheet">
+  <style>
+    :root{font-family:Inter,Arial,Helvetica,sans-serif;color:#fff;background:radial-gradient(ellipse at 78% 40%,#255f3d 0%,#123c28 42%,#092418 100%)}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;overflow-x:hidden}[hidden]{display:none!important}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+    body{background:transparent}
+    body:before{content:"";position:fixed;inset:0;background-image:url('fundo_formulario_pc.png');background-repeat:no-repeat;background-size:cover;background-position:center;z-index:-2}
+    body:after{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(5,27,16,.35) 0%,rgba(5,27,16,0) 60%);z-index:-1}
+    .top-progress{position:fixed;top:0;left:0;width:100%;height:3px;background:#ffffff2b;z-index:3}.top-progress span{display:block;height:100%;background:#47d990;width:0;transition:width .3s}
+    .logo{position:fixed;top:10px;left:20px;display:block;width:84px;line-height:0}.logo img{display:block;width:100%;height:auto}
+    .stage{min-height:100svh;width:100%;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:88px 24px 102px}.questionnaire{width:100%;max-width:790px;min-width:0;margin:0 auto}.step{animation:rise .36s ease-out}.step[hidden],.result[hidden]{display:none!important}@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+    .heading{display:flex;align-items:baseline;gap:12px;margin-bottom:28px}.number{flex:none;color:#11121a;background:#fff;border-radius:4px;font-size:13px;font-weight:800;line-height:19px;min-width:19px;text-align:center}.question{min-width:0;font-size:clamp(24px,3vw,34px);font-weight:450;letter-spacing:-.025em;line-height:1.3;margin:0}.required{font-weight:700}.helper{font-size:16px;line-height:1.6;color:#d2d0d3;margin:-12px 0 23px 31px}
+    .answer{display:block;margin-left:31px;width:calc(100% - 31px);border:0;border-bottom:2px solid #dff6e8;border-radius:0;background:transparent;color:#fff;outline:none;padding:13px 0 10px;font-size:clamp(20px,2.8vw,29px);font-weight:300}.answer::placeholder{color:#b4c8ba}.answer:focus{border-color:#65e6a2}textarea.answer{min-height:92px;resize:vertical;line-height:1.4}
+    .options{margin-left:31px;display:grid;gap:10px;max-width:690px}.option{display:flex;align-items:center;gap:15px;border:1px solid #b8dec4a0;border-radius:5px;background:#d7ffe01b;padding:12px 16px;min-height:52px;transition:background .15s,border-color .15s}.option:hover{background:#d7ffe032}.option:has(input:checked){background:#45d48c36;border-color:#62e7a0}.option input{accent-color:#43d78d;width:17px;height:17px;flex:none}.option span{font-size:17px;line-height:1.35}
+    .actions{margin:30px 0 0 31px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.ok{border:0;border-radius:5px;background:#47d990;color:#092419;font-size:16px;font-weight:700;min-height:43px;padding:0 21px;box-shadow:0 3px 0 #218c5b}.ok:hover{background:#70ecac}.ok:focus-visible{outline:2px solid white;outline-offset:3px}.enter-hint{color:#e6f3e9;font-size:12px}.error{margin:12px 0 0 31px;color:#ffc0ba;font-size:14px;min-height:20px}
+    .result .eyebrow{color:#73e6a8;font-size:13px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.result h1{font-size:clamp(34px,5vw,58px);font-weight:650;margin:17px 0 22px;letter-spacing:-.055em;line-height:1.1}.result h1 span{color:#63e5a0}.result p{color:#e4f2e8;line-height:1.6;font-size:clamp(17px,2vw,20px);max-width:680px}.result .group-cta{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;margin-top:22px;min-height:56px;padding:12px 25px;font-size:17px}.result .eyebrow{font-family:'Josefin Sans',Inter,sans-serif;font-weight:300;font-size:clamp(15px,1.6vw,19px);letter-spacing:.28em;color:#f3ecd9}.result h1{font-family:Montserrat,Inter,sans-serif;font-style:italic;font-weight:900;letter-spacing:-.03em;text-transform:none}.result h1 span{background:linear-gradient(180deg,#fff4b8 0%,#f6cb4c 40%,#e0a823 70%,#b9831a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(90,55,5,.45))}.result p,.result .steps-list{font-family:Montserrat,Inter,sans-serif}.result p strong,.result .steps-list strong{color:#f6cb4c;font-weight:600}.result .prompt{font-size:14px;color:#b8d2c1;margin-top:18px}.result .steps-list{margin:0 0 20px;padding-left:22px;color:#e4f2e8;font-size:clamp(16px,1.9vw,19px);line-height:1.6;max-width:680px}.result .steps-list strong{color:#fff}.result .copy-box{display:block;width:100%;max-width:680px;min-height:170px;resize:none;border:1px solid #b8dec4a0;border-radius:6px;background:#04170ecc;color:#e4f2e8;font:14px/1.5 Inter,Arial,sans-serif;padding:14px 16px;white-space:pre-wrap}.result .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.result .cta-row .ok{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;font-size:16px;text-decoration:none;cursor:pointer}.result .secondary{background:transparent;color:#fff;border:1px solid #b8dec4;box-shadow:none}.result .secondary:hover{background:#d7ffe01b}.result .copied{background:#ffffff;color:#092419}.result .copy-status{min-height:22px;margin-top:10px;font-size:14px;color:#73e6a8}
+    @media(max-width:650px){body:before{background-image:url('fundo_formulario_mobile.png');background-size:cover;background-position:center}body:after{background:rgba(5,27,16,.25)}.logo{top:10px;left:50%;transform:translateX(-50%);width:76px}.stage{padding:104px 23px 70px;align-items:center}.heading{align-items:flex-start;margin-bottom:25px}.number{margin-top:6px}.question{font-size:clamp(23px,6.5vw,30px)}.helper{font-size:14px;margin-left:31px}.answer{font-size:23px}.option span{font-size:15px}.enter-hint{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="top-progress" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" id="progress"><span id="progress-fill"></span></div>
+  <div class="logo"><img src="logo-mentoria.webp?v=2" width="400" height="400" alt="Mapa do 10K"></div>
+  <main class="stage"><form class="questionnaire" id="form" novalidate>
+    <section class="step" data-step="0"><div class="heading"><span class="number">1</span><h1 class="question">O que mais te incomoda na sua situação profissional hoje?<span class="required">*</span></h1></div><div class="options">
+      <label class="option"><input type="radio" name="situacao" value="Minha renda não cresce como eu gostaria" required><span>Minha renda não cresce como eu gostaria</span></label>
+      <label class="option"><input type="radio" name="situacao" value="Dependo de uma única fonte de renda"><span>Dependo de uma única fonte de renda</span></label>
+      <label class="option"><input type="radio" name="situacao" value="Já tentei atuar no digital, mas não tive consistência"><span>Já tentei atuar no digital, mas não tive consistência</span></label>
+      <label class="option"><input type="radio" name="situacao" value="Quero começar, mas não sei por onde"><span>Quero começar, mas não sei por onde</span></label>
+    </div><div class="error" role="alert" aria-live="polite"></div><div class="actions"><button type="button" class="ok">OK</button></div></section>
+    <section class="step" data-step="1" hidden><div class="heading"><span class="number">2</span><h2 class="question">Se você chegasse a uma renda de até R$ 10 mil por mês no digital, o que mudaria primeiro na sua vida?<span class="required">*</span></h2></div><p class="helper">Pense em algo concreto que seria importante para você. Cada trajetória tem seu próprio ritmo e resultado.</p><textarea class="answer" name="mudanca" placeholder="Responda aqui..." required minlength="12" maxlength="600"></textarea><div class="error" role="alert" aria-live="polite"></div><div class="actions"><button type="button" class="ok">OK</button><span class="enter-hint">clique em OK para continuar</span></div></section>
+    <section class="step" data-step="2" hidden><div class="heading"><span class="number">3</span><h2 class="question">Daqui a seis meses, o que faria você pensar: “ainda bem que comecei”?<span class="required">*</span></h2></div><p class="helper">Pode ser uma conquista financeira, uma habilidade ou uma mudança na rotina.</p><textarea class="answer" name="conquista" placeholder="Responda aqui..." required minlength="12" maxlength="600"></textarea><div class="error" role="alert" aria-live="polite"></div><div class="actions"><button type="button" class="ok">OK</button><span class="enter-hint">clique em OK para continuar</span></div></section>
+    <section class="step" data-step="3" hidden><div class="heading"><span class="number">4</span><h2 class="question">O que tem te impedido de começar ou avançar até agora?<span class="required">*</span></h2></div><div class="options">
+      <label class="option"><input type="radio" name="obstaculo" value="Não sei qual caminho seguir" required><span>Não sei qual caminho seguir</span></label>
+      <label class="option"><input type="radio" name="obstaculo" value="Falta de tempo ou organização"><span>Falta de tempo ou organização</span></label>
+      <label class="option"><input type="radio" name="obstaculo" value="Medo de investir e não ter resultado"><span>Medo de investir e não ter resultado</span></label>
+      <label class="option"><input type="radio" name="obstaculo" value="Já tentei antes e me frustrei"><span>Já tentei antes e me frustrei</span></label>
+    </div><div class="error" role="alert" aria-live="polite"></div><div class="actions"><button type="button" class="ok">Concluir →</button></div></section>
+  </form><section class="questionnaire result" id="result" hidden><span class="eyebrow">Você deu o primeiro passo</span><h1>Seu eu de seis meses vai agradecer pela <span>decisão que você toma hoje.</span></h1><p>Falta só uma coisa: mandar suas respostas no grupo da mentoria.</p><ol class="steps-list"><li>Clique em <strong>Copiar minhas respostas</strong>.</li><li>Abra o grupo da mentoria no WhatsApp.</li><li><strong>Cole</strong> a mensagem lá e envie.</li></ol><textarea class="copy-box" id="copy-text" readonly aria-label="Suas respostas"></textarea><div class="cta-row"><button type="button" class="ok" id="copy-btn">Copiar minhas respostas</button><a class="ok secondary" href="https://chat.whatsapp.com/G6S4Ly5SZ3OHzZlrBYn3iB" target="_blank" rel="noopener noreferrer">Abrir o grupo da mentoria →</a></div><p class="copy-status" id="copy-status" role="status" aria-live="polite"></p></section></main>
+  <script>
+    (()=>{
+      const form=document.getElementById('form'),steps=[...document.querySelectorAll('.step')];let current=0;
+      function render(){steps.forEach((step,index)=>step.hidden=index!==current);document.getElementById('progress-fill').style.width=`${(current+1)/steps.length*100}%`;document.getElementById('progress').setAttribute('aria-valuenow',current+1);steps[current].querySelector('.error').textContent='';steps[current].querySelector('input:not([type=radio]),textarea')?.focus({preventScroll:true});}
+      function validate(){const step=steps[current],error=step.querySelector('.error');error.textContent='';const radio=step.querySelector('input[type=radio]');if(radio){if(!step.querySelector('input:checked')){error.textContent='Selecione uma opção para continuar.';radio.focus();return false;}return true;}const input=step.querySelector('.answer'),value=input.value.trim();if(value.length<(input.minLength||1)){error.textContent='Preencha sua resposta para continuar.';input.focus();return false;}return true;}
+      function advance(){if(!validate())return;if(current<steps.length-1){current++;render();return;}buildMessage();form.hidden=true;document.getElementById('result').hidden=false;document.getElementById('progress-fill').style.width='100%';}
+      form.querySelectorAll('.ok').forEach(button=>button.addEventListener('click',advance));form.addEventListener('submit',event=>{event.preventDefault();advance();});form.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target.tagName!=='TEXTAREA'){event.preventDefault();advance();}});
+      function buildMessage(){const d=new FormData(form),v=k=>(d.get(k)||'').toString().trim();document.getElementById('copy-text').value=`Terminei as perguntas. Quero dar meu próximo passo no digital! 🚀
+
+1️⃣ O que mais me incomoda hoje:
+${v('situacao')}
+
+2️⃣ Se eu chegasse a R$ 10 mil/mês, o que mudaria primeiro:
+${v('mudanca')}
+
+3️⃣ Daqui a 6 meses eu vou pensar "ainda bem que comecei" se:
+${v('conquista')}
+
+4️⃣ O que tem me impedido até agora:
+${v('obstaculo')}`;}
+      const copyBtn=document.getElementById('copy-btn'),copyBox=document.getElementById('copy-text'),copyStatus=document.getElementById('copy-status');
+      copyBtn.addEventListener('click',async()=>{const text=copyBox.value;let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch(e){try{copyBox.focus();copyBox.select();ok=document.execCommand('copy');}catch(_){}}if(ok){copyBtn.textContent='Copiado ✓';copyBtn.classList.add('copied');copyStatus.textContent='Pronto! Agora abra o grupo da mentoria e cole a mensagem.';}else{copyBox.focus();copyBox.select();copyStatus.textContent='Não deu para copiar automaticamente. Segure o texto acima, copie e cole no grupo.';}});
+      render();
+    })();
+  </script>
+</body>
+</html>
